@@ -1,0 +1,32 @@
+# Recordings of real calls with Onemax SIP Trunking (see ../README.md);
+# replay resources live in etc/corpus/resources.
+resources: ../../etc/corpus/resources
+files:
+  - file: roomr_dod-invite_onemax_20261126.jsonl
+    profiles: [sip, sip-connect]
+    findings: [sip-connect/from-e164-or-anonymous, sip-connect/pai-e164, sip-connect/request-uri-e164, sip/private-address, sip/record-route-self]
+    replay: false
+    draft: true
+    note: >-
+      Outbound call from a Fonoster app (Roomr, peer-to-pstn) to Onemax over UDP, answered after 183 and 180, Fonoster hangs up, BYE answered 200 (IOP-003). Sanitized production call (numbers, the access key, Trunk and call refs, the public Routr address and private addresses are test values; Onemax's own addresses and host are kept); replaying it needs that install's topology, so it is lint-only.
+  - file: roomr_dod-invite-cancel_onemax_20261126.jsonl
+    profiles: [sip, sip-connect]
+    findings: [sip-connect/from-e164-or-anonymous, sip-connect/pai-e164, sip-connect/request-uri-e164, sip/private-address, sip/record-route-self]
+    replay: false
+    draft: true
+    note: >-
+      Outbound call from a Fonoster app to Onemax, cancelled by the caller after 183 and 180, before answer (IOP-005). Sanitized production call (numbers, the access key, Trunk and call refs, the public Routr address and private addresses are test values; Onemax's own addresses and host are kept); replaying it needs that install's topology, so it is lint-only.
+  - file: roomr_dod-invite-busy_onemax_20261126.jsonl
+    profiles: [sip, sip-connect]
+    findings: [sip-connect/from-e164-or-anonymous, sip-connect/pai-e164, sip-connect/request-uri-e164, sip/private-address, sip/record-route-self]
+    replay: false
+    draft: true
+    note: >-
+      Outbound call from a Fonoster app to Onemax, answered 486 Busy Here after 183 (IOP-007). Sanitized production call (numbers, the access key, Trunk and call refs, the public Routr address and private addresses are test values; Onemax's own addresses and host are kept); replaying it needs that install's topology, so it is lint-only.
+  - file: roomr_dod-invite-decline_onemax_20261126.jsonl
+    profiles: [sip, sip-connect]
+    findings: [sip-connect/from-e164-or-anonymous, sip-connect/pai-e164, sip-connect/request-uri-e164, sip/private-address, sip/record-route-self]
+    replay: false
+    draft: true
+    note: >-
+      Outbound call from a Fonoster app to Onemax, answered 603 Decline after 183 and 180 (IOP-008). Sanitized production call (numbers, the access key, Trunk and call refs, the public Routr address and private addresses are test values; Onemax's own addresses and host are kept); replaying it needs that install's topology, so it is lint-only.
