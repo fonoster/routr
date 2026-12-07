@@ -191,6 +191,8 @@
   const start = () => {
     if (!live || isDismissed(live)) {
       live = null;
+      /* Handbook experiment: tells handbook-card.js the corner is free. Delete with it. */
+      window.dispatchEvent(new Event("routr:no-live-card"));
       return;
     }
     if (!card.isConnected) document.body.appendChild(card);
