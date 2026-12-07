@@ -23047,6 +23047,395 @@
       "y": 400,
       "width": 520,
       "content": "LIVE BENCHMARK CARD (every routr.io page except /benchmarks: home, Record & Replay, 404)\n\nSource: the live URL from /benchmarks/data/site.json (project.live.url), then that live.json (perfkit/live/v1), fetched with the ngrok-skip-browser-warning header. One fetch at most per page view, cached 10 min in localStorage; no polling (time left recomputed locally every 60 s).\nShows only when status is \"running\". Any fetch error, timeout or other status: no card.\n\nAppears once the visitor has scrolled 120px or more, and then stays for the rest of the page view, even when they scroll back to the top. Slides up 12px + fades in (200ms). Fixed bottom-right, 24px from the edges, 320px wide. Under 640px: full-width bar pinned to the bottom.\nLIVE pill is red ($danger dot and text on a 15% danger tint) so it reads as live, apart from the teal CTAs. Pulse dot animates (prefers-reduced-motion: no pulse, no slide).\n\nContent: \"Routr <version> · <title of the benchmark whose state is running>\". Progress = (now - startedAt) / (estimatedEndAt - startedAt); \"<n>h left\" / \"<n>m left\" / \"Finishing up\"; hidden when estimatedEndAt is missing.\n\"Watch it live\" links to /benchmarks/.\n\n✕ hides it until the end of the local calendar day, for that runId. A new runId shows it again the same day.\n✕ is a real button, aria-label \"Dismiss live benchmark notice\"; the card is a labelled region."
+    },
+    {
+      "type": "frame",
+      "id": "hbCard",
+      "name": "Handbook Card (EXPERIMENT)",
+      "reusable": true,
+      "x": 14400,
+      "y": 1500,
+      "theme": {
+        "mode": "dark"
+      },
+      "width": 320,
+      "gap": 16,
+      "padding": 16,
+      "fill": "$surface-raised",
+      "cornerRadius": 14,
+      "stroke": {
+        "fill": "$border",
+        "thickness": 1
+      },
+      "effect": {
+        "type": "shadow",
+        "shadowType": "outer",
+        "color": "#00000080",
+        "offset": {
+          "x": 0,
+          "y": 16
+        },
+        "blur": 40
+      },
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "hbCover",
+          "name": "Cover",
+          "width": 84,
+          "height": 112,
+          "cornerRadius": 4,
+          "fill": {
+            "type": "image",
+            "url": "./assets/handbook-cover.png",
+            "mode": "stretch"
+          }
+        },
+        {
+          "type": "frame",
+          "id": "hbBody",
+          "name": "Body",
+          "width": "fill_container",
+          "height": 112,
+          "layout": "vertical",
+          "justifyContent": "space_between",
+          "children": [
+            {
+              "type": "frame",
+              "id": "hbTop",
+              "name": "Top",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "hbHead",
+                  "name": "Header",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "hbEyebrow",
+                      "name": "Title",
+                      "content": "The Routr handbook",
+                      "fill": "$text-primary",
+                      "fontFamily": "Poppins",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "hbClose",
+                      "name": "Close",
+                      "library": "lucide",
+                      "icon": "x",
+                      "width": 16,
+                      "height": 16,
+                      "fill": "$text-muted"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "hbTitle",
+                  "name": "Pitch",
+                  "content": "Customize and extend your VoIP network with Routr. 83 pages, PDF.",
+                  "fill": "$text-secondary",
+                  "fontFamily": "Poppins",
+                  "fontSize": 13,
+                  "fontWeight": "400",
+                  "lineHeight": 1.4,
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "hbLink",
+              "name": "Link",
+              "gap": 6,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "hbLinkLabel",
+                  "name": "Label",
+                  "content": "Get the eBook",
+                  "fill": "$accent-text",
+                  "fontFamily": "Poppins",
+                  "fontSize": 13,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "icon",
+                  "id": "hbLinkArrow",
+                  "name": "Arrow",
+                  "library": "lucide",
+                  "icon": "arrow-up-right",
+                  "width": 14,
+                  "height": 14,
+                  "fill": "$accent-text"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "hbBar",
+      "name": "Handbook Bar (mobile, EXPERIMENT)",
+      "reusable": true,
+      "x": 14400,
+      "y": 1700,
+      "theme": {
+        "mode": "dark"
+      },
+      "width": 390,
+      "gap": 12,
+      "padding": [
+        12,
+        16
+      ],
+      "alignItems": "center",
+      "fill": "$surface-raised",
+      "stroke": {
+        "fill": "$border",
+        "thickness": {
+          "top": 1
+        }
+      },
+      "effect": {
+        "type": "shadow",
+        "shadowType": "outer",
+        "color": "#00000080",
+        "offset": {
+          "x": 0,
+          "y": -8
+        },
+        "blur": 24
+      },
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "hbBarCover",
+          "name": "Cover",
+          "width": 33,
+          "height": 44,
+          "cornerRadius": 2,
+          "fill": {
+            "type": "image",
+            "url": "./assets/handbook-cover.png",
+            "mode": "stretch"
+          }
+        },
+        {
+          "type": "frame",
+          "id": "hbBarText",
+          "name": "Text",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 4,
+          "children": [
+            {
+              "type": "text",
+              "id": "hbBarTitle",
+              "name": "Title",
+              "content": "The Routr handbook",
+              "fill": "$text-primary",
+              "fontFamily": "Poppins",
+              "fontSize": 13,
+              "fontWeight": "600"
+            },
+            {
+              "type": "frame",
+              "id": "hbBarLink",
+              "name": "Link",
+              "gap": 6,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "hbBarLinkLabel",
+                  "name": "Label",
+                  "content": "Get the eBook",
+                  "fill": "$accent-text",
+                  "fontFamily": "Poppins",
+                  "fontSize": 13,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "icon",
+                  "id": "hbBarLinkArrow",
+                  "name": "Arrow",
+                  "library": "lucide",
+                  "icon": "arrow-up-right",
+                  "width": 14,
+                  "height": 14,
+                  "fill": "$accent-text"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "icon",
+          "id": "hbBarClose",
+          "name": "Close",
+          "library": "lucide",
+          "icon": "x",
+          "width": 18,
+          "height": 18,
+          "fill": "$text-muted"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "hbDesktop",
+      "name": "Handbook / Desktop (scrolled, EXPERIMENT)",
+      "x": 14400,
+      "y": 1860,
+      "width": 1440,
+      "height": 900,
+      "layout": "none",
+      "clip": true,
+      "fill": "$bg",
+      "theme": {
+        "mode": "dark"
+      },
+      "children": [
+        {
+          "type": "frame",
+          "id": "hbDeskCtx",
+          "name": "Section (context)",
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 900,
+          "layout": "vertical",
+          "gap": 40,
+          "padding": [
+            176,
+            80
+          ],
+          "children": [
+            {
+              "type": "text",
+              "id": "Bm74H",
+              "content": "No single point of failure.",
+              "fill": "$text-primary",
+              "fontFamily": "Poppins",
+              "fontSize": 68,
+              "fontWeight": "600",
+              "letterSpacing": -2.2,
+              "textGrowth": "fixed-width",
+              "width": 1180,
+              "lineHeight": 1.1
+            },
+            {
+              "type": "text",
+              "id": "O8fZx",
+              "content": "Every service is its own pod. Lose an EdgePort, the others keep taking calls. Lose a Processor, the Dispatcher routes around it.",
+              "fill": "$text-muted",
+              "fontFamily": "Poppins",
+              "fontSize": 68,
+              "fontWeight": "600",
+              "letterSpacing": -2.2,
+              "textGrowth": "fixed-width",
+              "width": 1180,
+              "lineHeight": 1.1
+            }
+          ]
+        },
+        {
+          "type": "ref",
+          "id": "hbDeskCard",
+          "ref": "hbCard",
+          "x": 1096,
+          "y": 732
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "hbMobile",
+      "name": "Handbook / Mobile (scrolled, EXPERIMENT)",
+      "x": 15960,
+      "y": 1860,
+      "width": 390,
+      "height": 844,
+      "layout": "none",
+      "clip": true,
+      "fill": "$bg",
+      "theme": {
+        "mode": "dark"
+      },
+      "children": [
+        {
+          "type": "frame",
+          "id": "hbMobCtx",
+          "name": "Section (context)",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            96,
+            24
+          ],
+          "children": [
+            {
+              "type": "text",
+              "id": "AIRPC",
+              "content": "No single point of failure.",
+              "fill": "$text-primary",
+              "fontFamily": "Poppins",
+              "fontSize": 40,
+              "fontWeight": "600",
+              "letterSpacing": -1.2,
+              "textGrowth": "fixed-width",
+              "width": 342,
+              "lineHeight": 1.1
+            },
+            {
+              "type": "text",
+              "id": "aiWEu",
+              "content": "Every service is its own pod. Lose an EdgePort, the others keep taking calls.",
+              "fill": "$text-muted",
+              "fontFamily": "Poppins",
+              "fontSize": 40,
+              "fontWeight": "600",
+              "letterSpacing": -1.2,
+              "textGrowth": "fixed-width",
+              "width": 342,
+              "lineHeight": 1.1
+            }
+          ]
+        },
+        {
+          "type": "ref",
+          "id": "hbMobBar",
+          "ref": "hbBar",
+          "x": 0,
+          "y": 776
+        }
+      ]
+    },
+    {
+      "type": "note",
+      "id": "hbSpec",
+      "name": "Spec: handbook card (EXPERIMENT)",
+      "x": 16480,
+      "y": 1860,
+      "width": 520,
+      "content": "HANDBOOK CARD: EXPERIMENT, started December 2026\n\nQuestion: does making the handbook prominent on routr.io sell more copies? If it doesn't, delete the card: its code, its cover image and these frames.\n\nWhere: the same pages as the live benchmark card (home, Record & Replay, 404).\n\nNever together with the live benchmark card. The benchmark wins: the handbook waits for the live check and shows only when there is no benchmark card to draw. Closing the benchmark card does not bring up the handbook in the same page view.\n\nAppears once the visitor has scrolled 120px, then stays on screen for the rest of the page view. Same position, size and entrance as the benchmark card: bottom-right, 24px from the edges, 320px wide, slides up 12px + fades in (200ms). Under 640px: full-width bar pinned to the bottom. prefers-reduced-motion: no slide.\n\n\"Get the eBook\" opens the Gumroad page in a new tab, with UTM tags so its sales can be told apart.\n\n✕ hides it for 30 days. It is a real button, aria-label \"Dismiss handbook notice\"; the card is a labelled region.\n\nMeasure: Google Analytics events for shown, clicked and dismissed; sales on Gumroad, compared with the weeks before."
     }
   ],
   "themes": {

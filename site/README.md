@@ -39,6 +39,20 @@ The strip above the nav comes from `assets/js/notice.js`. It has two modes, pick
 
 Every page loads the file as the first thing in `<body>`, so the bar is drawn before the nav. Keep it that way when adding a page.
 
+## Handbook card (experiment)
+
+**This is an experiment, started December 2026. If it doesn't sell more copies of the handbook, delete it.**
+
+A card in the bottom-right corner (a bar on phones) that links to the handbook on Gumroad. It shows on the home, Record & Replay and 404 pages after a 120px scroll and stays until closed; ✕ hides it for 30 days. It never shows together with the live benchmark card, which wins.
+
+- Measure: the GA4 events `handbook_card_view`, `handbook_card_click` and `handbook_card_dismiss`, and Gumroad sales with `utm_campaign=handbook-card`, against the weeks before.
+- To delete it, remove:
+  - `assets/js/handbook-card.js`, `assets/css/handbook-card.css` and `assets/img/handbook-cover.webp`
+  - their `<script>` and `<link>` tags in the three pages
+  - the `routr:no-live-card` event in `assets/js/live-card.js`
+  - the frames marked EXPERIMENT in `designs/website.pen`, and `designs/assets/handbook-cover.png`
+  - this section
+
 ## Motion
 
 Same rules as fonoster.com:
