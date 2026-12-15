@@ -21,10 +21,13 @@ package connect
 
 import (
 	"errors"
+	"math/rand/v2"
 	"reflect"
 	"testing"
 
 	"github.com/fonoster/routr/internal/common/pb/common"
+	"github.com/fonoster/routr/internal/common/pb/connect/numbers"
+	"github.com/fonoster/routr/internal/common/pb/connect/trunks"
 	ppb "github.com/fonoster/routr/internal/common/pb/processor"
 	spb "github.com/fonoster/routr/internal/common/pb/sipmessage"
 )
@@ -352,6 +355,44 @@ func TestRecordRouteForAPhoneOutsideTheCluster(t *testing.T) {
 	}
 	if got := hosts(t, []string{pod + "/16"}); !reflect.DeepEqual(got, []string{external, pod}) {
 		t.Errorf("podCIDR 192.168.0.0/16: Record-Route = %v, want the pod IP facing the phone", got)
+	}
+}
+
+// TestRecordRouteTowardTrunk goes through trunkRoute, which decides the
+// interface facing the Trunk: an internal caller must not hide it.
+func TestRecordRouteTowardTrunk(t *testing.T) {
+	const caller, internal, external = "10.0.0.4", "10.0.0.1", "203.0.113.1"
+	for _, tt := range []struct {
+		name, trunkHost string
+		want            []string
+	}{
+		{"a Trunk outside", "198.51.100.20", []string{external + ";r2=on", internal + ";r2=on"}},
+		{"a Trunk on the caller's localnet", "10.0.0.5", []string{internal + ";r2="}},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			req := processorRequest()
+			req.Method = ppb.Method_INVITE
+			req.Localnets = []string{internal + "/28"}
+			req.ExternalAddrs = []string{external}
+			req.Sender = &ppb.NetInterface{Host: caller, Port: 5060, Transport: common.Transport_UDP}
+			req.Message.Via = []*spb.Via{{Host: caller, Port: 5060, Transport: "UDP"}}
+			req.Message.RecordRoute = nil
+			trunk := &trunks.Trunk{Ref: "trunk-01", Uris: []*trunks.TrunkURI{{Host: tt.trunkHost, Port: 5060, Transport: "udp"}}}
+			r, err := trunkRoute(req, trunk, &numbers.Number{TelUrl: "tel:+15555550100"}, "none", rand.Float64)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := addSelfRecordRoute(req, r, nil); err != nil {
+				t.Fatal(err)
+			}
+			var got []string
+			for _, rr := range req.GetMessage().GetRecordRoute() {
+				got = append(got, rr.GetAddress().GetUri().GetHost()+";r2="+rr.GetParameters()["r2"])
+			}
+			if !reflect.DeepEqual(got, tt.want) {
+				t.Errorf("Record-Route = %v, want %v", got, tt.want)
+			}
+		})
 	}
 }
 
