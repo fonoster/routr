@@ -376,5 +376,8 @@ func (c *Connect) forwardInDialog(req *ppb.MessageRequest) *ppb.MessageResponse 
 	// Platform headers belong to the request that sets up a call: in a
 	// dialog, from either side, they are someone adding them afterwards
 	removeHeaders(req, c.untrustedHeaders)
+	// Routr never challenges in a dialog: credentials a phone repeats here are
+	// those of its call, and the far end must not see them
+	removeAuthorization(req)
 	return forward(req, req.GetMetadata())
 }
