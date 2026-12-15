@@ -23,7 +23,6 @@ import (
 	"context"
 	"encoding/base64"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"strings"
 
@@ -431,21 +430,14 @@ func trunkRoute(req *ppb.MessageRequest, trunk *trunks.Trunk, number *numbers.Nu
 			}
 		}
 	}
-	var advertisedHost string
-	var advertisedPort int32
-	if vias := req.GetMessage().GetVia(); len(vias) > 0 {
-		advertisedHost = vias[0].GetHost()
-		advertisedPort = vias[0].GetPort()
-	} else {
-		return nil, errors.New("request has no Via")
-	}
 	formats := numberFormatsOf(trunk, number)
 	r := &route{
-		user:            uri.GetUser(),
-		host:            uri.GetHost(),
-		port:            port,
-		advertisedHost:  advertisedHost,
-		advertisedPort:  advertisedPort,
+		user: uri.GetUser(),
+		host: uri.GetHost(),
+		port: port,
+		// The Record-Route has to name the interface the Trunk can reach
+		advertisedHost:  uri.GetHost(),
+		advertisedPort:  port,
 		transport:       transport,
 		edgePortRef:     req.GetEdgePortRef(),
 		listeningPoints: req.GetListeningPoints(),
