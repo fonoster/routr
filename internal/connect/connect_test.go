@@ -301,6 +301,25 @@ func TestCorpusAgentToAgent(t *testing.T) {
 	replay(t, env, "seet-agent-1001_rr-1.1.2-agent-to-agent_agent-1002_20261023.jsonl")
 }
 
+// A softphone may repeat the credentials of its call in the dialog: they
+// answered Routr's challenge, so they must not reach the far end.
+func TestInDialogCredentials(t *testing.T) {
+	for _, m := range []ppb.Method{ppb.Method_BYE, ppb.Method_ACK, ppb.Method_INVITE} {
+		t.Run(m.String(), func(t *testing.T) {
+			env := newTestEnv(t, nil)
+			req := inDialog(env, m)
+			req.Message.Authorization = &spb.Authorization{Scheme: "Digest", Username: "1001", Realm: "sip.local", Response: "0123456789abcdef0123456789abcdef"}
+			res := env.process(t, req)
+			if responseTypeOf(res) != "" {
+				t.Fatalf("response = %v, want the request forwarded", res)
+			}
+			if res.GetMessage().GetAuthorization() != nil {
+				t.Error("the Authorization was forwarded")
+			}
+		})
+	}
+}
+
 func TestInDialogStripsUntrustedHeaders(t *testing.T) {
 	withPlatformHeaders := func(req *ppb.MessageRequest) {
 		req.Message.Extensions = append(req.Message.Extensions,
