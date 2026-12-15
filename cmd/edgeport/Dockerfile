@@ -8,7 +8,7 @@
 ## in /etc/routr/certs when either is missing.
 ##
 # The builder runs on the build machine and cross-compiles for the target platform
-FROM --platform=$BUILDPLATFORM golang:1.26.11-alpine AS builder
+FROM --platform=$BUILDPLATFORM golang:1.26.12-alpine AS builder
 LABEL maintainer="Pedro Sanders <psanders@fonoster.com>"
 
 WORKDIR /src
