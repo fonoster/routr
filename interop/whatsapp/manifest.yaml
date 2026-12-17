@@ -38,13 +38,13 @@ files:
     draft: true
     note: >-
       Outbound call from a Fonoster app (Roomr, peer-to-pstn) to a WhatsApp user over TLS, answered, Fonoster hangs up, BYE answered 200 (IOP-003). request-uri-e164 is the format Meta requires. Sanitized production call (numbers, the Call-ID, hosts, access key, refs, Meta ids, SRTP keys and addresses are test values); replaying it needs that install's topology, so it is lint-only.
-  - file: zoiper_dod-invite_whatsapp_20261211.jsonl
+  - file: zoiper_dod-invite_whatsapp_20261216.jsonl
     profiles: [sip, sip-connect]
-    findings: [sip-connect/request-uri-e164, sip/credentials-stripped]
+    findings: [sip-connect/request-uri-e164]
     replay: false
     draft: true
     note: >-
-      Outbound call from a SIP agent (Zoiper, agent-to-pstn, over TCP) to a WhatsApp user, answered, the agent hangs up, BYE answered 200 (IOP-004). request-uri-e164 is the format Meta requires; credentials-stripped is the agent's digest, sent in its BYE and forwarded to the far end. Sanitized production call (numbers, the Call-ID, hosts, access key, refs, Meta ids, SRTP keys and addresses are test values); replaying it needs that install's topology, so it is lint-only.
+      Outbound call from a SIP agent (Zoiper, agent-to-pstn, over UDP) to a WhatsApp user, answered, the agent hangs up, BYE answered 200 (IOP-004). request-uri-e164 is the format Meta requires. Recorded on Routr 3.1.4. Sanitized production call (numbers, the Call-ID, hosts, access key, refs, Meta ids, SRTP keys and addresses are test values); replaying it needs that install's topology, so it is lint-only.
   - file: zoiper_dod-invite-cancel_whatsapp_20261214.jsonl
     profiles: [sip, sip-connect]
     findings: [sip-connect/request-uri-e164]
