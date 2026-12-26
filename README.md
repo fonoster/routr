@@ -93,9 +93,9 @@ Get the eBook.
 
 * [Programmable, cloud-ready, open source](https://fonoster.gumroad.com/l/the-future-of-programmable-sip-servers)
 
-## Give a star! ⭐
+## Give a Star! ⭐
 
-If you want to support this project, please give it a star. Thanks 🙏
+Please give it a star if you like this project or plan to use it. Thanks 🙏
 
 ## Deployment
 
